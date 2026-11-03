@@ -967,6 +967,121 @@ USERSAF_S1T2_2026 = {
         "missions": ["vide"]
     },
 }
+USERS_S2T1_2026 = {
+
+    "ADVENTAE PECO": {
+        "password": "Fr@5nPw3!YtK8bXs",
+        "missions": [
+            "ae_peco" #
+
+        ]
+        
+    },
+
+    "AU CHAI VOUS": {
+        "password": "uF8#rK2$yV7pXnQs",
+        "missions": [
+            "au chai vous" #
+
+        ]
+        
+    },
+
+    "BITZER": {
+        "password": "SdF#8bPzlb5YqL1mXs",
+        "missions": [
+            "bitzer green point" #
+        ]
+    },
+
+    "Valrhona SAS": {
+        "password": "tR#8bPz4&YqL1mXs",
+        "missions": [
+            "cfl_bu europ s",
+            "cfl_bud autres maisons",
+            "cfl_bu europe n",#
+            "cfl_ingeniering",
+            "trst_cat man mb",
+            "wsa_ingé_fsp",
+            "wsa_formation_fsp"
+        ]
+    },
+
+
+    "SAVENCIA GOURMET": {
+        "password": "sM2^Lp7Gz#8aXyVf",
+        "missions": [
+            "cfl_transition cheffe" 
+
+        ]
+        
+    },      
+   
+    "PROSPECTION": {
+        "password": "uF8#rK2$yV7pXnQs",
+        "missions": [
+            "prospection client" #
+
+        ]
+        
+    }, 
+ 
+
+    "vide": {
+        "password": "0000",
+        "missions": ["vide"]
+    },
+}
+USERS_TR_S2T1_2026 = {
+
+    "ADVENTAE PECO": {
+        "password": "Fr@5nPw3!YtK8bXs",
+        "missions": [
+            "ae_peco" #
+
+        ]
+        
+    },
+
+    "AU CHAI VOUS": {
+        "password": "uF8#rK2$yV7pXnQs",
+        "missions": [
+            "au chai vous" #
+
+        ]
+        
+    },
+
+    "Valrhona SAS": {
+        "password": "tR#8bPz4&YqL1mXs",
+        "missions": [
+            "cfl_advs_management stratégique", #
+        ]
+    },
+
+
+    "PROSPECTION": {
+        "password": "uF8#rK2$yV7pXnQs",
+        "missions": [
+            "prospection client" #
+
+        ]
+        
+    }, 
+
+    "SOCALAIT": {
+        "password": "uF8#rK2$yV7pXnQs",
+        "missions": [
+            "socalait 2025" #
+ 
+        ]
+        
+    }, 
+    "vide": {
+        "password": "0000",
+        "missions": ["vide"]
+    },
+}
 # ==========================
 #  Périodes & liens OneDrive
 # ==========================
@@ -1019,6 +1134,14 @@ PERIODS = {
         "users": USERSAF_S1T2_2026,  # réutilise les mêmes utilisateurs que S1 2025
         "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQCPyENlPFhCR7jbfmdaMm63AcY9opHfrcji-B-HmCkCDxM?download=1"
     },
+    "Expensya S2 trimestre 1 2026": {   
+        "users": USERS_S2T1_2026,  # réutilise les mêmes utilisateurs que S1 2025
+        "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQAvYd_oncn-RbQujoXfkevZATT6pK04G-N7tdvXDwFwM5A?download=1"
+    },
+    "THIERRY RIVA S2 trimestre 1 2026": {
+        "users": USERS_TR_S2T1_2026,
+        "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQDb0d2chM4FS66l4NgBCxszAenDQS0KXi-cFm3mZ7p_jCQ?download=1"
+    },   
 }
 
 # Initialiser session
