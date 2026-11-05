@@ -1,13 +1,10 @@
 import streamlit as st
+from ui import apply_theme, icon, render_footer, render_login_heading, render_login_intro, render_page_header, render_sidebar
 
-st.set_page_config(page_title="Accueil - Connexion", layout="wide")
-st.logo("LOGO.png", icon_image="Logom.png")
-
-st.write("# Welcome, C'est Advent+ Africa! 👋")
-st.image("LOGO.png", width=600)
-
-st.title("🔐 Connexion à votre espace")
-st.markdown("<p>Accès réservé aux clients utilisateurs ADVENT+</p>", unsafe_allow_html=True)
+st.set_page_config(page_title="Connexion | ADVENT+ Africa", page_icon="Logom.png", layout="wide")
+apply_theme()
+render_sidebar("home")
+render_page_header("ADVENT+ AFRICA / EXPENSYA", "Votre espace missions.", "Une gestion claire de vos dépenses, du justificatif au dossier final.")
 # 1. Base utilisateurs (login → mission)
 # -------------------------
 USERS_S2_2024 = {
@@ -1160,53 +1157,39 @@ period_names = list(PERIODS.keys())
 default_idx = period_names.index(st.session_state["current_period"]) \
     if st.session_state["current_period"] in period_names else 0
 
-period_choice = st.selectbox(
-    "📁 Période de données Expensya",
-    period_names,
-    index=default_idx
-)
+with st.container(key="login_layout"):
+    intro_col, login_col = st.columns([1.12, 1], gap="large", vertical_alignment="center")
+    with intro_col:
+        render_login_intro()
+    with login_col:
+        with st.container(key="login_card"):
+            render_login_heading()
+            period_choice = st.selectbox(
+                "Période de données Expensya",
+                period_names,
+                index=default_idx
+            )
+            st.session_state["current_period"] = period_choice
 
-st.session_state["current_period"] = period_choice
+            username = st.text_input("Identifiant", placeholder="Votre identifiant client")
+            password = st.text_input("Mot de passe", type="password", placeholder="Votre mot de passe")
 
-# Formulaire login
-username = st.text_input("Identifiant")
-password = st.text_input("Mot de passe", type="password")
+            if st.button("Se connecter", type="primary", use_container_width=True, icon=":material/arrow_forward:"):
+                # Authentification et affectation des missions conservées.
+                period_cfg = PERIODS[st.session_state["current_period"]]
+                USERS = period_cfg["users"]
 
-if st.button("🔑 Se connecter"):
-    # Choisir le dictionnaire USERS correspondant à la période sélectionnée
-    period_cfg = PERIODS[st.session_state["current_period"]]
-    USERS = period_cfg["users"]
+                if username in USERS and USERS[username]["password"] == password:
+                    st.session_state["auth_user"] = username
+                    st.session_state["missions"] = USERS[username]["missions"]
+                    st.session_state["onedrive_url"] = period_cfg["onedrive_url"]
 
-    if username in USERS and USERS[username]["password"] == password:
-        
-        st.session_state["auth_user"] = username
-        st.session_state["missions"] = USERS[username]["missions"]
-        st.session_state["onedrive_url"] = period_cfg["onedrive_url"]
+                    st.success(f"Bienvenue {username} 👋 (période : {st.session_state['current_period']})")
+                    st.switch_page("pages/Justificatifs local.py")
+                else:
+                    st.error("Identifiants incorrects. Vérifiez votre identifiant, votre mot de passe et la période sélectionnée.")
 
-        st.success(f"Bienvenue {username} 👋 (période : {st.session_state['current_period']})")
-        st.switch_page("pages/Justificatifs local.py")
-    else:
-        st.error("❌ Identifiants incorrects")
+            st.markdown('<div class="login-note">' + icon("shield") + '<span>Accès réservé aux clients utilisateurs ADVENT+. Utilisez les identifiants associés à votre période Expensya.</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="login-help">Besoin d’aide ? <strong>Contactez votre interlocuteur ADVENT+.</strong></div>', unsafe_allow_html=True)
 
-st.markdown("""
-<div style="text-align: center; color: #666; padding: 2rem; margin-top: 3rem; background: linear-gradient(to right, #f8f9fa, #e9ecef); border-radius: 10px;">
-    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">
-            <strong>ADVENT+ - Expensya Justificatifs Manager</strong>
-    </p>
-    <p style="margin-bottom: 0.5rem;"> Internal Distribution Analysis & Automation Platform - v1.0</p>
-    <p style="font-size: 0.9rem; margin-top: 0.8rem;">
-        🔹 Génération automatique de dossiers missions • <br>
-        🔹 Gestion sécurisée des justificatifs clients • <br>
-        🔹 Intégration OneDrive & Expensya • <br>
-        🔹 Contrôle utilisateur par authentification
-    </p>
-    <p style="font-size: 0.8rem; margin-top: 1rem;">
-        <strong>🔒 Confidentialité :</strong> Usage interne réservé à <b>ADVENT+</b> • 
-        Accès restreint par login/mot de passe
-    </p>
-    <p style="font-size: 0.8rem; margin-top: 1rem;">
-        <a href="#" style="color: #2E86C1; text-decoration:none;">📘 Documentation</a> |
-        <a href="#" style="color: #2E86C1; text-decoration:none;">🔐 Politique de confidentialité</a>
-    </p>
-</div>
-""", unsafe_allow_html=True)
+render_footer()

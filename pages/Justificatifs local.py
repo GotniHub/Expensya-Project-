@@ -6,23 +6,21 @@ import shutil
 import re
 import requests
 from io import BytesIO
+from ui import apply_theme, render_footer, render_page_header, render_section, render_sidebar
 
 # =============================
 #        CONFIG DE BASE
 # =============================
-st.set_page_config(page_title="Gestion des Missions", layout="wide")
-# si ta version de Streamlit supporte st.logo, garde la ligne ci-dessous
-try:
-    st.logo("LOGO.png", icon_image="Logom.png")
-except Exception:
-    pass
+st.set_page_config(page_title="Dossiers missions | ADVENT+ Africa", page_icon="Logom.png", layout="wide")
+apply_theme()
+render_sidebar("missions", user=st.session_state.get("auth_user"), period=st.session_state.get("current_period"))
 try:
     from streamlit_plotly_events import plotly_events
     PLOTLY_EVENTS_AVAILABLE = True
 except Exception:
     PLOTLY_EVENTS_AVAILABLE = False
 
-st.title("📂 Générateur et accès aux dossiers missions")
+render_page_header("ESPACE DE TRAVAIL / MISSIONS", "Vos dossiers missions.", "Organisez vos justificatifs, consultez vos dépenses et préparez vos exports.", badge="ONEDRIVE & EXPENSYA")
 
 # =============================
 #    VÉRIF AUTH & MISSIONS
@@ -41,53 +39,22 @@ session = st.session_state.get("current_period", "Aucune session")
 
 
 # Choix mission
+render_section("01 / PRÉPARER", "Sélectionnez vos missions", "Choisissez les missions à inclure dans vos dossiers. Le classement des pièces est automatique.")
 if len(missions) == 1:
     missions_selected = missions[:]  # liste avec une seule mission
     st.info(f"✅ Mission assignée automatiquement : {missions[0]}")
 else:
     missions_selected = st.multiselect(
-        "📌 Sélectionnez vos missions :", missions, default=missions
+        "Missions à inclure", missions, default=missions
     )
     if missions_selected:
-        st.success(f"Missions sélectionnées : {', '.join(missions_selected)}")
+        st.caption(f"{len(missions_selected)} missions sélectionnées pour le traitement.")
     else:
         st.warning("⚠️ Aucune mission sélectionnée, merci d'en choisir au moins une.")
         st.stop()
 
-#    SIDEBAR INFO USER + SESSION
-# Bloc utilisateur (carte latérale)
-card_html = f"""
-<div style="
-    background: linear-gradient(135deg, rgba(30,45,80,0.75), rgba(46,134,193,0.75)); 
-    color: white; 
-    padding: 1.2rem; 
-    border-radius: 12px;
-    text-align: center;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
-    transform: perspective(1000px) rotateX(2deg) rotateY(-1deg);
-">
-    <h4 style="margin: 0; font-size: 1.2rem; font-weight: bold;">👤 {user}</h4>
-    <p style="margin: 0; font-size: 0.9rem; opacity: 0.95;">🟢  Connecté avec succès</p>
-</div>
-"""
-st.sidebar.markdown(card_html, unsafe_allow_html=True)
-
-st.sidebar.markdown(f"""
-<div style="
-    padding: 12px;
-    background-color: rgba(194, 221, 255, 0.55);
-    border-left: 4px solid #2E86C1;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    font-size: 14px;
-">
-<b>🟢 Session Expensya</b><br>
-{session}
-</div>
-""", unsafe_allow_html=True)
-
-if st.sidebar.button("⏻ Déconnexion"):
+#    SIDEBAR INFO USER + SESSION (composants partagés dans ui.py)
+if st.sidebar.button("Déconnexion", icon=":material/logout:", use_container_width=True):
     st.session_state["auth_user"] = None
     st.switch_page("home.py")
 
@@ -154,8 +121,8 @@ def build_receipts_index_from_zipfile(zip_path: str) -> dict[str, list[tuple[str
 # =============================
 #        TRAITEMENT ZIP
 # =============================
-st.divider()
-if st.button("🚀 Lancer le traitement"):
+st.markdown('<div class="workflow-strip"><div><b>1</b> Sélection des missions</div><span>→</span><div><b>2</b> Classement des justificatifs</div><span>→</span><div><b>3</b> Téléchargement des dossiers</div></div>', unsafe_allow_html=True)
+if st.button("Lancer le traitement", type="primary", icon=":material/create_new_folder:"):
     try:
         st.info("⏳ Téléchargement du ZIP depuis la base…")
         progress_bar = st.progress(0)
@@ -433,13 +400,7 @@ if st.button("🚀 Lancer le traitement"):
 #     📅 CALENDRIER DES JUSTIFICATIFS
 # =============================
 st.divider()
-st.subheader("📅 Calendrier des justificatifs (par date)")
-
-st.markdown(
-    "- Charge le **Rapport Expensya (.xlsx)** (onglet 'Rapport').  \n"
-    "- Un **point = une dépense** colorée par **Catégorie**.  \n"
-    "- Clique sur un point pour voir les justificatifs du jour."
-)
+render_section("02 / EXPLORER", "Le calendrier de vos dépenses", "Retrouvez vos dépenses par date et catégorie, puis consultez les pièces de chaque journée.", "calendar")
 
 # 1) Rapport : fichier importé (prioritaire) OU données OneDrive déjà traitées
 cal_file = st.file_uploader(
@@ -584,14 +545,18 @@ col3.metric("Jours distincts", cal_df["Date"].dt.date.nunique())
 
 
 # Filtres
-with st.expander("🎛️ Filtres"):
+with st.expander("Affiner le calendrier", icon=":material/tune:"):
     users = sorted(cal_df["Utilisateur"].dropna().unique().tolist())
     cats = sorted(cal_df["Catégorie"].dropna().unique().tolist())
-    sel_users = st.multiselect("Utilisateurs", users, default=users)
-    sel_cats = st.multiselect("Catégories", cats, default=cats)
+    filter_users_col, filter_cats_col, filter_dates_col = st.columns([1, 1, 1], gap="medium")
+    with filter_users_col:
+        sel_users = st.multiselect("Utilisateurs", users, default=users)
+    with filter_cats_col:
+        sel_cats = st.multiselect("Catégories", cats, default=cats)
     date_min = cal_df["Date"].min().date()
     date_max = cal_df["Date"].max().date()
-    date_range = st.date_input("Période", (date_min, date_max))
+    with filter_dates_col:
+        date_range = st.date_input("Période", (date_min, date_max))
 
 cal_f = cal_df[
     cal_df["Utilisateur"].isin(sel_users) &
@@ -732,7 +697,7 @@ fig = px.timeline(
     # customdata indices:
     # 0 Utilisateur, 1 Date_str, 2 Items_join, 3 MissionLib, 4 Catégorie2
     custom_data=["Utilisateur", "Date_str", "Items_join", "MissionLib", "Catégorie2"],
-    color_discrete_sequence=px.colors.qualitative.Set2
+    color_discrete_sequence=["#087f70", "#4f73a7", "#d8a14c", "#8b7bb0", "#62aab1", "#d67f79", "#7c9c70", "#a5b3c5"]
 )
 fig.update_yaxes(autorange="reversed")
 
@@ -754,6 +719,12 @@ fig.update_traces(hovertemplate=hover_template)
 
 # 4) Mise en forme & affichage
 fig.update_layout(
+    font=dict(family="Segoe UI, sans-serif", color="#526779", size=12),
+    paper_bgcolor="#ffffff",
+    plot_bgcolor="#ffffff",
+    xaxis=dict(gridcolor="#edf1f5", zeroline=False),
+    yaxis=dict(gridcolor="#edf1f5", zeroline=False),
+    legend=dict(font=dict(size=11), title_font=dict(size=11)),
     height=520,
     margin=dict(l=20, r=20, t=30, b=20),
     xaxis_title="Date",
@@ -805,7 +776,7 @@ if zf is None and "receipts_zip_path" in st.session_state and "receipts_index" i
 # 📦 Exporter justificatifs par utilisateur / période
 # (à placer après la construction de `ref_files` et `zf`, avant l'expander "Détails des jours...")
 # =============================
-st.markdown("### 📦 Exporter les justificatifs par utilisateur et période")
+render_section("03 / EXPORTER", "Préparez votre export", "Choisissez les collaborateurs et la période, puis récupérez les justificatifs au format ZIP.", "download")
 
 if zf is None:
     st.info("➡️ Pour activer l'export, fournis le **ZIP des justificatifs** (ou exécute le traitement OneDrive).")
@@ -877,7 +848,8 @@ else:
 # =============================
 # 🔎 Sélection manuelle (fallback) + Preview justificatifs
 # =============================
-st.markdown("### 🔎 Sélection manuelle (fallback)")
+st.divider()
+render_section("04 / CONSULTER", "Retrouvez une pièce justificative", "Sélectionnez un collaborateur et une journée pour afficher le détail des dépenses.", "document")
 
 # 1) Choix utilisateur puis jour (selon cal_f déjà filtré)
 users_opts = ["—"] + sorted(cal_f["Utilisateur"].dropna().unique().tolist())
@@ -1057,22 +1029,4 @@ with st.expander("🔎 Détails des jours avec plusieurs notes de frais"):
 # =============================
 #      PIED DE PAGE
 # =============================
-st.markdown("""
-<div style="text-align: center; color: #666; padding: 2rem; margin-top: 3rem; 
-background: linear-gradient(to right, #f8f9fa, #e9ecef); border-radius: 10px;">
-    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">
-            <strong>ADVENT+ - Expensya Justificatifs Manager</strong>
-    </p>
-    <p style="margin-bottom: 0.5rem;">Internal Distribution Analysis & Automation Platform - v1.0</p>
-    <p style="font-size: 0.9rem; margin-top: 0.8rem;">
-        🔹 Génération automatique de dossiers missions • <br>
-        🔹 Gestion sécurisée des justificatifs clients • <br>
-        🔹 Intégration OneDrive & Expensya • <br>
-        🔹 Contrôle utilisateur par authentification
-    </p>
-    <p style="font-size: 0.8rem; margin-top: 1rem;">
-        <strong>🔒 Confidentialité :</strong> Usage interne réservé à <b>ADVENT+</b> • 
-        Accès restreint par login/mot de passe
-    </p>
-</div>
-""", unsafe_allow_html=True)
+render_footer()

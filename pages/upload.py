@@ -5,15 +5,29 @@ import os
 import shutil
 import re
 from io import BytesIO
+from ui import apply_theme, render_footer, render_page_header, render_sidebar, render_upload_card
 
-st.title("📂 Générateur de dossiers missions (avec Matrice Expensya)")
+st.set_page_config(page_title="Espace admin | ADVENT+ Africa", page_icon="Logom.png", layout="wide")
+apply_theme()
+render_sidebar("upload", user=st.session_state.get("auth_user"), period=st.session_state.get("current_period"))
+render_page_header("ADMINISTRATION / IMPORT & EXPORT", "Espace administrateur.", "Importez les données Expensya et exportez les résultats classés par mission et collaborateur.", badge="IMPORT & EXPORT")
 
-st.write("Cette application lit un fichier Excel (onglet **Rapport**), un fichier de correspondance (**Matrice Expensya**) et un ZIP de justificatifs, puis génère automatiquement une arborescence par mission corrigée.")
+st.markdown('<div class="workflow-strip"><div><b>1</b> Importez vos trois fichiers</div><span>→</span><div><b>2</b> Lancez la génération</div><span>→</span><div><b>3</b> Téléchargez vos dossiers</div></div>', unsafe_allow_html=True)
 
 # --- Upload des fichiers
-excel_file = st.file_uploader("📑 Importer le fichier Excel (Rapport)", type=["xlsx"])
-mapping_file = st.file_uploader("📑 Importer le fichier Matrice Expensya", type=["xlsx"])
-zip_file = st.file_uploader("🗜️ Importer le dossier ZIP des pièces justificatives", type=["zip"])
+report_col, mapping_col, receipts_col = st.columns(3, gap="medium")
+with report_col:
+    with st.container(key="upload_report"):
+        render_upload_card("01", "Rapport de dépenses", "Le rapport Excel contenant l’onglet « Rapport ».")
+        excel_file = st.file_uploader("Importer le rapport Excel", type=["xlsx"])
+with mapping_col:
+    with st.container(key="upload_mapping"):
+        render_upload_card("02", "Matrice Expensya", "La correspondance des codes et des missions.", "folder")
+        mapping_file = st.file_uploader("Importer la matrice Expensya", type=["xlsx"])
+with receipts_col:
+    with st.container(key="upload_receipts"):
+        render_upload_card("03", "Pièces justificatives", "L’archive ZIP contenant vos justificatifs.", "upload")
+        zip_file = st.file_uploader("Importer les justificatifs ZIP", type=["zip"])
 
 def nettoyer_nom(nom, max_len=60):
     nom = re.sub(r'[<>:"/\\|?*]', "_", str(nom).strip())
@@ -21,7 +35,7 @@ def nettoyer_nom(nom, max_len=60):
 
 
 if excel_file and zip_file and mapping_file:
-    if st.button("🚀 Lancer le traitement"):
+    if st.button("Lancer le traitement", type="primary", icon=":material/create_new_folder:"):
         # Charger Excel principal (onglet Rapport)
         df = pd.read_excel(excel_file, sheet_name="Rapport")
 
@@ -116,3 +130,8 @@ if excel_file and zip_file and mapping_file:
             output.seek(0)
             st.success("✅ Traitement terminé avec la Matrice Expensya !")
             st.download_button("📥 Télécharger le ZIP final", output, file_name="missions_resultat.zip")
+
+else:
+    st.info("Ajoutez le rapport Excel, la matrice et les justificatifs ZIP pour lancer la génération.", icon=":material/info:")
+
+render_footer()
