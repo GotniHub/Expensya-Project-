@@ -193,10 +193,25 @@ if st.button("Lancer le traitement", type="primary", icon=":material/create_new_
         zip_candidates = [p for p in zip_files if os.path.abspath(p) != os.path.abspath(outer_zip_path)]
         if zip_candidates:
             inner_zip_path = max(zip_candidates, key=os.path.getsize)
+        else:
+            # Pas de ZIP interne : les justificatifs sont parfois livrés dans un dossier
+            # déjà décompressé. On reconstitue alors le ZIP attendu par la suite.
+            justifs_en_dossier = [
+                os.path.join(root, file)
+                for root, _, files in os.walk(temp_dir)
+                if os.path.abspath(root) != os.path.abspath(temp_dir)
+                for file in files
+                if re.match(r"^\d+", file)
+            ]
+            if justifs_en_dossier:
+                inner_zip_path = os.path.join(temp_dir, "justificatifs_internes.zip")
+                with zipfile.ZipFile(inner_zip_path, "w") as zf:
+                    for p in justifs_en_dossier:
+                        zf.write(p, os.path.relpath(p, temp_dir))
 
         # Vérifications
         if not rapport_file or not mapping_file or not inner_zip_path:
-            st.error("❌ Impossible de trouver Rapport, Matrice ou le ZIP interne (justificatifs).")
+            st.error("❌ Impossible de trouver le Rapport, la Matrice ou les justificatifs (ZIP interne ou dossier).")
             st.write("DEBUG – xlsx:", [os.path.basename(p) for p in xlsx_files])
             st.write("DEBUG – zip:", [os.path.basename(p) for p in zip_files])
             st.stop()
