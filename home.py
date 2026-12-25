@@ -161,7 +161,7 @@ USERS_S1_2025 = {
     },   
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "[a120101] prospection client" #
 
@@ -195,7 +195,7 @@ USERS_S1_2025 = {
     },   
 
     "LES CELLIERS D'ORFEE": {
-        "password": "xR4!mQ8^bZ1&nKtP",
+        "password": "kR^9bPz2!YqL6mXs",
         "missions": [
             "les celliers d'orfee" #
         ]
@@ -318,7 +318,7 @@ USERS_S2_2025 = {
     },   
 
     "SOCALAIT": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "#4eW#0@liC8CRbkN",
         "missions": [
             "a133201 socalait 2025" #
  
@@ -390,7 +390,7 @@ USERS_TR_S1_2025 = {
         
     },
     "ADVENTAE MENA": {
-        "password": "sM2^Lp7Gz#8aXyVf",
+        "password": "c2yJ^Z0kVBw3*!zJ",
         "missions": [
             "[41888] - adventae mena"
 
@@ -508,7 +508,7 @@ USERS_TR_S2_2025 = {
     }, 
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "[a120101] prospection client" #
 
@@ -526,7 +526,7 @@ USERS_TR_S2_2025 = {
     }, 
 
     "AU CHAI VOUS": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "D!BInxe#*nV40L0d",
         "missions": [
             "acv090001 au chai vous" #
 
@@ -535,7 +535,7 @@ USERS_TR_S2_2025 = {
     }, 
 
     "LES CELLIERS D'ORFEE": {
-        "password": "xR4!mQ8^bZ1&nKtP",
+        "password": "kR^9bPz2!YqL6mXs",
         "missions": [
             "les celliers d'orfee" #
         ]
@@ -646,7 +646,7 @@ USERS_S1_2026 = {
     }, 
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "prospection client" #
 
@@ -749,7 +749,7 @@ USERS_TR_S1_2026 = {
     },     
 
     "ADVENTAE MENA": {
-        "password": "sM2^Lp7Gz#8aXyVf",
+        "password": "c2yJ^Z0kVBw3*!zJ",
         "missions": [
             "ae_mena"
 
@@ -767,7 +767,7 @@ USERS_TR_S1_2026 = {
     },
 
     "AU CHAI VOUS": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "D!BInxe#*nV40L0d",
         "missions": [
             "au chai vous" #
 
@@ -804,7 +804,7 @@ USERS_TR_S1_2026 = {
     }, 
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "prospection client" #
 
@@ -873,7 +873,7 @@ USERS_S1T2_2026 = {
     },
 
     "SAVENCIA GOURMET": {
-        "password": "sM2^Lp7Gz#8aXyVf",
+        "password": "cD7%yS2&kQ4!zXnM",
         "missions": [
             "cfl_transition cheffe" 
 
@@ -900,7 +900,7 @@ USERS_S1T2_2026 = {
 USERS_TR_S1T2_2026 = {
 
     "ADVENTAE MENA": {
-        "password": "sM2^Lp7Gz#8aXyVf",
+        "password": "c2yJ^Z0kVBw3*!zJ",
         "missions": [
             "ae_mena"
 
@@ -935,7 +935,7 @@ USERS_TR_S1T2_2026 = {
     },        
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "prospection client" #
 
@@ -976,7 +976,7 @@ USERS_S2T1_2026 = {
     },
 
     "AU CHAI VOUS": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "D!BInxe#*nV40L0d",
         "missions": [
             "au chai vous" #
 
@@ -1006,7 +1006,7 @@ USERS_S2T1_2026 = {
 
 
     "SAVENCIA GOURMET": {
-        "password": "sM2^Lp7Gz#8aXyVf",
+        "password": "cD7%yS2&kQ4!zXnM",
         "missions": [
             "cfl_transition cheffe" 
 
@@ -1015,7 +1015,7 @@ USERS_S2T1_2026 = {
     },      
    
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "prospection client" #
 
@@ -1041,7 +1041,7 @@ USERS_TR_S2T1_2026 = {
     },
 
     "AU CHAI VOUS": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "D!BInxe#*nV40L0d",
         "missions": [
             "au chai vous" #
 
@@ -1058,7 +1058,7 @@ USERS_TR_S2T1_2026 = {
 
 
     "PROSPECTION": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "Qa!6rVz8@NtP3mXy",
         "missions": [
             "prospection client" #
 
@@ -1067,13 +1067,142 @@ USERS_TR_S2T1_2026 = {
     }, 
 
     "SOCALAIT": {
-        "password": "uF8#rK2$yV7pXnQs",
+        "password": "#4eW#0@liC8CRbkN",
         "missions": [
             "socalait 2025" #
  
         ]
         
     }, 
+    "vide": {
+        "password": "0000",
+        "missions": ["vide"]
+    },
+}
+USERS_TR_S2_oct_nov_2026 = {
+
+    "MASDEU": {
+        "password": "Bq5&nCz9!Tt4@hWp",
+        "missions": [
+            "[a113901] masdeu_structuration politique commerciale export"
+        ]
+    },
+
+    "Advent+": {
+        "password": "adv#8bPz4&YqL1mXs",
+        "missions": [
+            "adv+_man tr",
+            "adv+_structurel (entreprise et groupes)",
+            "tr_concept"
+
+        ]
+    },
+
+    "ADVENTAE LATAM": {
+        "password": "sM2^Lp7Gz#8aXyVf",
+        "missions": [
+            "ae_latam"
+        ]
+    },
+
+    "ADVENTAE PECO": {
+        "password": "Fr@5nPw3!YtK8bXs",
+        "missions": [
+            "ae_peco"
+        ]
+    },
+
+    "AU CHAI VOUS": {
+        "password": "D!BInxe#*nV40L0d",
+        "missions": [
+            "au chai vous"
+        ]
+    },
+
+    "Valrhona SAS": {
+        "password": "tR#8bPz4&YqL1mXs",
+        "missions": [
+            "cfl_advs_management stratégique",
+            "wsa_formation_fsp"
+        ]
+    },
+
+    "LES CELLIERS D'ORFEE": {
+        "password": "kR^9bPz2!YqL6mXs",
+        "missions": [
+            "les celliers d'orfée"
+        ]
+    },
+
+    "PROSPECTION": {
+        "password": "Qa!6rVz8@NtP3mXy",
+        "missions": [
+            "prospection client"
+        ]
+    },
+
+    "SOCALAIT": {
+        "password": "#4eW#0@liC8CRbkN",
+        "missions": [
+            "socalait 2025"
+        ]
+    },
+
+    "vide": {
+        "password": "0000",
+        "missions": ["vide"]
+    },
+}
+USERS_S2_oct_nov_2026 = {
+
+    "PARIANI": {
+        "password": "dL%9aQz2^MpR6tYw",
+        "missions": [
+            "bud maison [pariani]"
+        ]
+    },
+
+    "Valrhona SAS": {
+        "password": "tR#8bPz4&YqL1mXs",
+        "missions": [
+            "cfl_bu europ s",
+            "cfl_bu france",
+            "cfl_ingeniering",
+            "trst_cat man mb",
+            "wsa_formation_fsp",
+            "wsa_ingé_fsp",
+            "wsa_ta_fsp"
+        ]
+    },
+
+    "SAVENCIA GOURMET": {
+        "password": "cD7%yS2&kQ4!zXnM",
+        "missions": [
+            "cfl_transition cheffe"
+        ]
+    },
+
+    "NUTRITION ET SANTE": {
+        "password": "mY#2kPx9&LrT7aWs",
+        "missions": [
+            "nutrition & santé mission transition"
+        ]
+    },
+
+    "Partner+": {
+        "password": "pt@3xTs7#WqK9bZn",
+        "missions": [
+            "prj_formation wsa 2.0"
+        ]
+    },
+
+    "FDSEA": {
+        "password": "VLEvc@lH6Khj5&0*",
+        "missions": [
+            "[a105501] professionnalisation fdsea"
+        ]
+    },
+    
     "vide": {
         "password": "0000",
         "missions": ["vide"]
@@ -1139,6 +1268,14 @@ PERIODS = {
         "users": USERS_TR_S2T1_2026,
         "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQDb0d2chM4FS66l4NgBCxszAenDQS0KXi-cFm3mZ7p_jCQ?download=1"
     },   
+    "THIERRY RIVA S2 octobre-novembre 2026": {
+        "users": USERS_TR_S2_oct_nov_2026,
+        "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQDXAd7qIAIARYNdPtj_rrgSAVMrSoWIRHnW0htMihy_iT0?download=1"
+    },
+    "Consultants S2 octobre-novembre 2026": {
+        "users": USERS_S2_oct_nov_2026,
+        "onedrive_url": "https://adventplus-my.sharepoint.com/:u:/g/personal/igotni_adv-sud_fr/IQAH3bfKUlWhQahm8cL3YBqCAQSWU7oEX-_tRpL0G8N3cFw?download=1"
+    },
 }
 
 # Initialiser session
